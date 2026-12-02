@@ -1,10 +1,13 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate } from '@tanstack/react-router'
 import {
+  CalendarClockIcon,
   CalendarDaysIcon,
+  CalendarOffIcon,
   CheckIcon,
   ChevronsUpDownIcon,
   ExternalLinkIcon,
   LayoutDashboardIcon,
+  ScissorsIcon,
   SettingsIcon,
   ShieldAlertIcon,
   UsersIcon,
@@ -54,8 +57,28 @@ function BusinessLayout() {
           <SidebarNavLink to="/app/$slug" params={{ slug }} activeOptions={{ exact: true }} icon={LayoutDashboardIcon}>
             Overview
           </SidebarNavLink>
-          <SidebarNavLink to="/app/$slug/calendars" params={{ slug }} icon={CalendarDaysIcon}>
+          {membership.staffId ? (
+            <SidebarNavLink
+              to="/app/$slug/calendars/$staffId"
+              params={{ slug, staffId: membership.staffId }}
+              icon={CalendarClockIcon}
+            >
+              My schedule
+            </SidebarNavLink>
+          ) : null}
+          <SidebarNavLink
+            to="/app/$slug/calendars"
+            params={{ slug }}
+            activeOptions={{ exact: true }}
+            icon={CalendarDaysIcon}
+          >
             Calendars
+          </SidebarNavLink>
+          <SidebarNavLink to="/app/$slug/services" params={{ slug }} icon={ScissorsIcon}>
+            Services
+          </SidebarNavLink>
+          <SidebarNavLink to="/app/$slug/holidays" params={{ slug }} icon={CalendarOffIcon}>
+            Holidays
           </SidebarNavLink>
           {can.manageTeam(membership.role) ? (
             <SidebarNavLink to="/app/$slug/team" params={{ slug }} icon={UsersIcon}>

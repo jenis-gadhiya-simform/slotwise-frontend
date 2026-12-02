@@ -30,9 +30,12 @@ import { Route as AdminTenantsIndexRouteImport } from './routes/admin/tenants/in
 import { Route as AdminTenantsTenantIdRouteImport } from './routes/admin/tenants/$tenantId'
 import { Route as AppSlugIndexRouteImport } from './routes/app/$slug/index'
 import { Route as AppSlugCalendarsRouteImport } from './routes/app/$slug/calendars'
+import { Route as AppSlugHolidaysRouteImport } from './routes/app/$slug/holidays'
+import { Route as AppSlugServicesRouteImport } from './routes/app/$slug/services'
 import { Route as AppSlugSettingsRouteImport } from './routes/app/$slug/settings'
 import { Route as AppSlugTeamRouteImport } from './routes/app/$slug/team'
 import { Route as AuthSocialCallbackRouteImport } from './routes/auth/social/callback'
+import { Route as AppSlugCalendarsStaffIdRouteImport } from './routes/app/$slug/calendars_.$staffId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -139,6 +142,16 @@ const AppSlugCalendarsRoute = AppSlugCalendarsRouteImport.update({
   path: '/calendars',
   getParentRoute: () => AppSlugRoute,
 } as any)
+const AppSlugHolidaysRoute = AppSlugHolidaysRouteImport.update({
+  id: '/holidays',
+  path: '/holidays',
+  getParentRoute: () => AppSlugRoute,
+} as any)
+const AppSlugServicesRoute = AppSlugServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => AppSlugRoute,
+} as any)
 const AppSlugSettingsRoute = AppSlugSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -153,6 +166,11 @@ const AuthSocialCallbackRoute = AuthSocialCallbackRouteImport.update({
   id: '/auth/social/callback',
   path: '/auth/social/callback',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AppSlugCalendarsStaffIdRoute = AppSlugCalendarsStaffIdRouteImport.update({
+  id: '/calendars_/$staffId',
+  path: '/calendars/$staffId',
+  getParentRoute: () => AppSlugRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -175,11 +193,14 @@ export interface FileRoutesByFullPath {
   '/app/': typeof AppIndexRoute
   '/admin/tenants/$tenantId': typeof AdminTenantsTenantIdRoute
   '/app/$slug/calendars': typeof AppSlugCalendarsRoute
+  '/app/$slug/holidays': typeof AppSlugHolidaysRoute
+  '/app/$slug/services': typeof AppSlugServicesRoute
   '/app/$slug/settings': typeof AppSlugSettingsRoute
   '/app/$slug/team': typeof AppSlugTeamRoute
   '/auth/social/callback': typeof AuthSocialCallbackRoute
   '/admin/tenants/': typeof AdminTenantsIndexRoute
   '/app/$slug/': typeof AppSlugIndexRoute
+  '/app/$slug/calendars/$staffId': typeof AppSlugCalendarsStaffIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -197,11 +218,14 @@ export interface FileRoutesByTo {
   '/app': typeof AppIndexRoute
   '/admin/tenants/$tenantId': typeof AdminTenantsTenantIdRoute
   '/app/$slug/calendars': typeof AppSlugCalendarsRoute
+  '/app/$slug/holidays': typeof AppSlugHolidaysRoute
+  '/app/$slug/services': typeof AppSlugServicesRoute
   '/app/$slug/settings': typeof AppSlugSettingsRoute
   '/app/$slug/team': typeof AppSlugTeamRoute
   '/auth/social/callback': typeof AuthSocialCallbackRoute
   '/admin/tenants': typeof AdminTenantsIndexRoute
   '/app/$slug': typeof AppSlugIndexRoute
+  '/app/$slug/calendars/$staffId': typeof AppSlugCalendarsStaffIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -224,11 +248,14 @@ export interface FileRoutesById {
   '/app/': typeof AppIndexRoute
   '/admin/tenants/$tenantId': typeof AdminTenantsTenantIdRoute
   '/app/$slug/calendars': typeof AppSlugCalendarsRoute
+  '/app/$slug/holidays': typeof AppSlugHolidaysRoute
+  '/app/$slug/services': typeof AppSlugServicesRoute
   '/app/$slug/settings': typeof AppSlugSettingsRoute
   '/app/$slug/team': typeof AppSlugTeamRoute
   '/auth/social/callback': typeof AuthSocialCallbackRoute
   '/admin/tenants/': typeof AdminTenantsIndexRoute
   '/app/$slug/': typeof AppSlugIndexRoute
+  '/app/$slug/calendars_/$staffId': typeof AppSlugCalendarsStaffIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -252,11 +279,14 @@ export interface FileRouteTypes {
     | '/app/'
     | '/admin/tenants/$tenantId'
     | '/app/$slug/calendars'
+    | '/app/$slug/holidays'
+    | '/app/$slug/services'
     | '/app/$slug/settings'
     | '/app/$slug/team'
     | '/auth/social/callback'
     | '/admin/tenants/'
     | '/app/$slug/'
+    | '/app/$slug/calendars/$staffId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -274,11 +304,14 @@ export interface FileRouteTypes {
     | '/app'
     | '/admin/tenants/$tenantId'
     | '/app/$slug/calendars'
+    | '/app/$slug/holidays'
+    | '/app/$slug/services'
     | '/app/$slug/settings'
     | '/app/$slug/team'
     | '/auth/social/callback'
     | '/admin/tenants'
     | '/app/$slug'
+    | '/app/$slug/calendars/$staffId'
   id:
     | '__root__'
     | '/'
@@ -300,11 +333,14 @@ export interface FileRouteTypes {
     | '/app/'
     | '/admin/tenants/$tenantId'
     | '/app/$slug/calendars'
+    | '/app/$slug/holidays'
+    | '/app/$slug/services'
     | '/app/$slug/settings'
     | '/app/$slug/team'
     | '/auth/social/callback'
     | '/admin/tenants/'
     | '/app/$slug/'
+    | '/app/$slug/calendars_/$staffId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -472,6 +508,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSlugCalendarsRouteImport
       parentRoute: typeof AppSlugRoute
     }
+    '/app/$slug/holidays': {
+      id: '/app/$slug/holidays'
+      path: '/holidays'
+      fullPath: '/app/$slug/holidays'
+      preLoaderRoute: typeof AppSlugHolidaysRouteImport
+      parentRoute: typeof AppSlugRoute
+    }
+    '/app/$slug/services': {
+      id: '/app/$slug/services'
+      path: '/services'
+      fullPath: '/app/$slug/services'
+      preLoaderRoute: typeof AppSlugServicesRouteImport
+      parentRoute: typeof AppSlugRoute
+    }
     '/app/$slug/settings': {
       id: '/app/$slug/settings'
       path: '/settings'
@@ -492,6 +542,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/social/callback'
       preLoaderRoute: typeof AuthSocialCallbackRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/app/$slug/calendars_/$staffId': {
+      id: '/app/$slug/calendars_/$staffId'
+      path: '/calendars/$staffId'
+      fullPath: '/app/$slug/calendars/$staffId'
+      preLoaderRoute: typeof AppSlugCalendarsStaffIdRouteImport
+      parentRoute: typeof AppSlugRoute
     }
   }
 }
@@ -525,16 +582,22 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface AppSlugRouteChildren {
   AppSlugCalendarsRoute: typeof AppSlugCalendarsRoute
+  AppSlugHolidaysRoute: typeof AppSlugHolidaysRoute
+  AppSlugServicesRoute: typeof AppSlugServicesRoute
   AppSlugSettingsRoute: typeof AppSlugSettingsRoute
   AppSlugTeamRoute: typeof AppSlugTeamRoute
   AppSlugIndexRoute: typeof AppSlugIndexRoute
+  AppSlugCalendarsStaffIdRoute: typeof AppSlugCalendarsStaffIdRoute
 }
 
 const AppSlugRouteChildren: AppSlugRouteChildren = {
   AppSlugCalendarsRoute: AppSlugCalendarsRoute,
+  AppSlugHolidaysRoute: AppSlugHolidaysRoute,
+  AppSlugServicesRoute: AppSlugServicesRoute,
   AppSlugSettingsRoute: AppSlugSettingsRoute,
   AppSlugTeamRoute: AppSlugTeamRoute,
   AppSlugIndexRoute: AppSlugIndexRoute,
+  AppSlugCalendarsStaffIdRoute: AppSlugCalendarsStaffIdRoute,
 }
 
 const AppSlugRouteWithChildren =

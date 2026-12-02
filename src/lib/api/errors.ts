@@ -30,6 +30,9 @@ export const ErrorCode = {
   MemberDisabled: 'MEMBER_DISABLED',
   MemberAlreadyActive: 'MEMBER_ALREADY_ACTIVE',
   StaffMustBeBookable: 'STAFF_MUST_BE_BOOKABLE',
+  DepositExceedsPrice: 'DEPOSIT_EXCEEDS_PRICE',
+  WorkingHoursOverlap: 'WORKING_HOURS_OVERLAP',
+  InvalidTimeRange: 'INVALID_TIME_RANGE',
   /** Client-side only: the request never reached the API. */
   NetworkError: 'NETWORK_ERROR',
 } as const
@@ -118,6 +121,11 @@ const FRIENDLY_MESSAGES: Partial<Record<string, string>> = {
     'An account with this email already exists. Sign in with an email link, then connect this provider from your account.',
   [ErrorCode.IdentityInUse]:
     'That account is already connected to a different SlotWise account.',
+  [ErrorCode.DepositExceedsPrice]: 'The deposit can’t be more than the price.',
+  [ErrorCode.WorkingHoursOverlap]:
+    'Some of these hours overlap. Make sure no two shifts share any time, including shifts that run past midnight.',
+  [ErrorCode.InvalidTimeRange]:
+    'Check the dates: the end must be after the start, and the range can’t be that long.',
   [ErrorCode.ProviderAlreadyLinked]:
     'You already have a different account of this provider connected. Disconnect it first.',
 }

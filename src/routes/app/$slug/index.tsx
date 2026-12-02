@@ -15,6 +15,7 @@ import {
   CardTitle,
 } from '@/components/ui/card'
 import { currentBusinessQueryOptions } from '@/features/business/api'
+import { servicesQueryOptions } from '@/features/catalog/api'
 import { useMembership } from '@/features/business/use-membership'
 import { calendarsQueryOptions, membersQueryOptions } from '@/features/team/api'
 import { formatPhone, initials, publicPagePath } from '@/lib/format'
@@ -131,6 +132,7 @@ function OverviewPage() {
 
 function GettingStarted({ business, slug }: { business: Tenant; slug: string }) {
   const { data: members } = useQuery(membersQueryOptions(business.id, {}))
+  const { data: services } = useQuery(servicesQueryOptions(business.id, true))
   const steps = [
     {
       label: 'Complete your business profile',
@@ -141,6 +143,11 @@ function GettingStarted({ business, slug }: { business: Tenant; slug: string }) 
       label: 'Invite your team',
       done: (members?.length ?? 0) > 1,
       link: <Link to="/app/$slug/team" params={{ slug }}>Add members</Link>,
+    },
+    {
+      label: 'Add your services',
+      done: (services?.length ?? 0) > 0,
+      link: <Link to="/app/$slug/services" params={{ slug }}>Add services</Link>,
     },
   ]
 

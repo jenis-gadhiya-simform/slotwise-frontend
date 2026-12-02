@@ -1,8 +1,8 @@
 import { MemberRole, type Membership } from '@/lib/types'
 
 /**
- * What each role may do, mirroring the API's RBAC (F03 role map; enforced
- * today by `@TenantScoped(...)` and `team-roles.ts`). The UI uses it to hide
+ * What each role may do, mirroring the API's RBAC/ABAC (F03 role map and
+ * policies). The UI uses it to hide
  * what would only end in a 403; the API remains the authority.
  */
 
@@ -37,6 +37,8 @@ export const can = {
   manageTeam: isOwnerOrManager,
   /** `PATCH /staff/:id` with `active` or any calendar's name. */
   manageCalendars: isOwnerOrManager,
+  /** `/services` changes, `PUT /staff/:id/services`, `/holidays` changes (F05). */
+  manageCatalog: isOwnerOrManager,
 }
 
 /** Roles `actor` may add, change to, or remove. Never OWNER (ownership transfer). */
@@ -49,3 +51,14 @@ export const canManageRole = (actor: MemberRole, target: MemberRole): boolean =>
 /** Staff may rename their own calendar; Owners and Managers any. */
 export const canRenameCalendar = (membership: Membership, staffId: string) =>
   can.manageCalendars(membership.role) || membership.staffId === staffId
+
+/**
+ * Working hours and time off of a calendar (F03 `SchedulePolicy`, rule A1):
+ * everyone sees their own; Owner, Manager and Receptionist see any.
+ */
+export const canReadSchedule = (membership: Membership, staffId: string) =>
+  membership.staffId === staffId || membership.role !== MemberRole.STAFF
+
+/** Everyone changes their own; Owner and Manager change any. */
+export const canChangeSchedule = (membership: Membership, staffId: string) =>
+  membership.staffId === staffId || isOwnerOrManager(membership.role)

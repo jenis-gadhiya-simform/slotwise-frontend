@@ -1,4 +1,4 @@
-/** Shapes the SlotWise API returns (F01, F02, F04). Dates are ISO strings in UTC. */
+/** Shapes the SlotWise API returns (F01, F02, F04, F05). Dates are ISO strings in UTC. */
 
 export const MemberRole = {
   OWNER: 'OWNER',
@@ -112,6 +112,48 @@ export interface StaffCalendar {
   active: boolean
   memberId: string | null
   userId: string | null
+}
+
+/** Something bookable (F05). Money is integer paise: 50000 = ₹500.00. */
+export interface Service {
+  id: string
+  name: string
+  durationMin: number
+  bufferAfterMin: number
+  priceMinor: number
+  depositMinor: number
+  active: boolean
+}
+
+/**
+ * A weekly working-hours row, all UTC (F05): UTC ISO weekday (1 = Mon …
+ * 7 = Sun), UTC `HH:MM` start and a duration that may run past UTC midnight.
+ * `lib/local-time.ts` converts to and from the browser's local time.
+ */
+export interface WorkingHoursRow {
+  id: string
+  weekday: number
+  startTime: string
+  durationMin: number
+  validFrom: string | null
+  validTo: string | null
+}
+
+/** A staff member is away for `[startsAt, endsAt)` (UTC). */
+export interface TimeOff {
+  id: string
+  staffId: string
+  startsAt: string
+  endsAt: string
+  reason: string | null
+}
+
+/** Business-wide closure `[startsAt, endsAt)` (UTC). */
+export interface Holiday {
+  id: string
+  name: string
+  startsAt: string
+  endsAt: string
 }
 
 export interface LinkedIdentity {

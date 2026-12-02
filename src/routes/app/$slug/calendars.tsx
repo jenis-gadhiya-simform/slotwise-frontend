@@ -1,6 +1,6 @@
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { createFileRoute, useNavigate } from '@tanstack/react-router'
-import { CalendarDaysIcon, PencilIcon } from 'lucide-react'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { CalendarClockIcon, CalendarDaysIcon, PencilIcon } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { z } from 'zod'
@@ -28,7 +28,7 @@ import { useMembership } from '@/features/business/use-membership'
 import { calendarsQueryOptions, useUpdateCalendar } from '@/features/team/api'
 import { errorMessage } from '@/lib/api/errors'
 import { initials } from '@/lib/format'
-import { can, canRenameCalendar } from '@/lib/permissions'
+import { can, canReadSchedule, canRenameCalendar } from '@/lib/permissions'
 import type { StaffCalendar } from '@/lib/types'
 import { personNameSchema } from '@/lib/validation'
 
@@ -67,7 +67,7 @@ function CalendarsPage() {
     <>
       <PageHeader
         title="Calendars"
-        description="Everyone customers can book. The name here is what customers see."
+        description="Everyone customers can book. Open a schedule to set working hours, time off and services."
       />
 
       <Tabs
@@ -102,7 +102,7 @@ function CalendarsPage() {
               <TableRow>
                 <TableHead className="pl-4">Name</TableHead>
                 <TableHead>Takes bookings</TableHead>
-                <TableHead className="w-24 pr-4">
+                <TableHead className="w-52 pr-4">
                   <span className="sr-only">Actions</span>
                 </TableHead>
               </TableRow>
@@ -130,6 +130,17 @@ function CalendarsPage() {
                       />
                     </TableCell>
                     <TableCell className="pr-4 text-right">
+                      {canReadSchedule(membership, calendar.id) ? (
+                        <Button asChild variant="ghost" size="sm">
+                          <Link
+                            to="/app/$slug/calendars/$staffId"
+                            params={{ slug: membership.tenantSlug, staffId: calendar.id }}
+                          >
+                            <CalendarClockIcon />
+                            Schedule
+                          </Link>
+                        </Button>
+                      ) : null}
                       {canRenameCalendar(membership, calendar.id) ? (
                         <Button variant="ghost" size="sm" onClick={() => setRenaming(calendar)}>
                           <PencilIcon />

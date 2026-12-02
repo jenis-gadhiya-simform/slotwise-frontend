@@ -1,3 +1,5 @@
+import { addSeconds, differenceInMilliseconds } from 'date-fns'
+import { millisecondsInSecond } from 'date-fns/constants'
 import { API_URL } from '@/lib/env'
 
 /** What sign-in, account setup and refresh answer with. */
@@ -22,12 +24,12 @@ interface Session {
 let session: Session | null = null
 
 /** Refresh this long before the access token expires. */
-const EXPIRY_SKEW_MS = 30_000
+const EXPIRY_SKEW_MS = 30 * millisecondsInSecond
 
 export function setSession(tokens: TokenResponse): void {
   session = {
     accessToken: tokens.accessToken,
-    expiresAt: Date.now() + tokens.expiresIn * 1000,
+    expiresAt: addSeconds(Date.now(), tokens.expiresIn).getTime(),
   }
 }
 
@@ -40,7 +42,7 @@ export function clearSession(): void {
 export const hasSession = (): boolean => session !== null
 
 export const isSessionStale = (): boolean =>
-  session !== null && session.expiresAt - Date.now() < EXPIRY_SKEW_MS
+  session !== null && differenceInMilliseconds(session.expiresAt, Date.now()) < EXPIRY_SKEW_MS
 
 export const accessToken = (): string | null => session?.accessToken ?? null
 
